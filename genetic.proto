@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package genetic;
+
+service MigrationService {
+  rpc SendMigrants (MigrationRequest) returns (MigrationResponse);
+}
+
+message Individual {
+  repeated double genes = 1;
+  double fitness = 2;
+}
+
+message MigrationRequest {
+  int32 sender_id = 1;
+  int32 lamport_timestamp = 2;
+  repeated Individual migrants = 3;
+}
+
+message MigrationResponse {
+  bool success = 1;
+  int32 receiver_lamport_timestamp = 2;
+}

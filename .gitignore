@@ -1,0 +1,24 @@
+# Ambiente Virtual do Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Arquivos gerados pelo gRPC (opcional, mas recomendado versionar só o proto ou gerar localmente)
+# *_pb2.py
+# *_pb2_grpc.py
+
+# Lixo de compilação do LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+.vscode/
