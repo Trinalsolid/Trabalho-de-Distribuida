@@ -24,8 +24,6 @@ Repositório do trabalho de Computação Distribuída. O projeto implementa um *
 ### 1. Configuração do Ambiente e Compilação do Protobuf
 
 Abra o terminal na pasta do projeto (`Codigo`), crie e ative o ambiente virtual, instale as dependências e compile o arquivo `genetic.proto`:
-
-```bash
 # Criar o ambiente virtual
 python -m venv venv
 
@@ -41,3 +39,22 @@ pip install grpcio grpcio-tools
 
 # Compilar o contrato genetic.proto
 python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. genetic.proto
+
+2. Execução Distribuída Normal (Anel com 3 Nós)
+Abra 3 terminais na pasta do projeto (com o venv ativado em cada um) e execute os nós passando <node_id> <sua_porta> <lista_de_portas_do_anel>:
+# Terminal 1 - Nó 1
+python node.py 1 50051 50051 50052 50053
+
+# Terminal 2 - Nó 2
+python node.py 2 50052 50051 50052 50053
+
+# Terminal 3 - Nó 3
+python node.py 3 50053 50051 50052 50053
+
+Ao final da execução, cada nó salva suas métricas em metrics_node_1.json, metrics_node_2.json e metrics_node_3.json.
+
+3. Execução Sequencial (Baseline para Análise de Desempenho)
+Para comparar o desempenho e a convergência frente a uma execução em um único processo (com população total equivalente de 150 indivíduos):
+
+# Execução Sequencial (Baseline para Análise de Desempenho)
+python sequential.py 150
